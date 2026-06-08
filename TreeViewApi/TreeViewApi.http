@@ -1,0 +1,6 @@
+@TreeViewApi_HostAddress = http://localhost:5010
+
+GET {{TreeViewApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
