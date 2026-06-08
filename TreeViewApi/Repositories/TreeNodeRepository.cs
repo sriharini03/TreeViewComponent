@@ -24,7 +24,7 @@ namespace TreeViewApi.Repositories
             cmd.Parameters.AddWithValue("@Label", node.Label);
 
             await conn.OpenAsync();
-            var result = await cmd.ExecuteScalarAsync();
+            var result = cmd.ExecuteScalar();
             return Convert.ToInt32(result);
         }
 
@@ -38,7 +38,7 @@ namespace TreeViewApi.Repositories
             cmd.Parameters.AddWithValue("@Id", id);
 
             await conn.OpenAsync();
-            var rows = await cmd.ExecuteNonQueryAsync();
+            var rows = cmd.ExecuteNonQuery();
             return rows > 0;
 
         }
@@ -52,7 +52,7 @@ namespace TreeViewApi.Repositories
                 "SELECT Id, ParentId, Label FROM TreeNodes ORDER BY ParentId, Label", conn);
             
             await conn.OpenAsync();
-            await using var reader = await cmd.ExecuteReaderAsync();
+            await using var reader = cmd.ExecuteReader();
 
             while (await reader. ReadAsync())
             {
@@ -82,7 +82,7 @@ namespace TreeViewApi.Repositories
             cmd.Parameters.AddWithValue("@ParentId", parentId);
 
             await conn.OpenAsync();
-            await using var reader = await cmd.ExecuteReaderAsync();
+            await using var reader = cmd.ExecuteReader();
 
             while (await reader.ReadAsync())
             {
@@ -102,7 +102,7 @@ namespace TreeViewApi.Repositories
             cmd.Parameters.AddWithValue("@Id", id);
 
             await conn.OpenAsync();
-            await using var reader = await cmd.ExecuteReaderAsync();
+            await using var reader = cmd.ExecuteReader();
 
             if(await reader.ReadAsync())
                 return MapRow(reader);
@@ -126,7 +126,7 @@ namespace TreeViewApi.Repositories
             cmd.Parameters.AddWithValue("@Id", node.Id);
 
             await conn.OpenAsync();
-            var rows = await cmd.ExecuteNonQueryAsync();
+            var rows = cmd.ExecuteNonQuery();
             return rows > 0;
         }
     }

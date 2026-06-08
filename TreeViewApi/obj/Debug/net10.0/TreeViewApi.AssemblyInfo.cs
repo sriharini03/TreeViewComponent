@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TreeViewApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8e38e2a45f873f11f24b1dbb5e2b93787802631c")]
 [assembly: System.Reflection.AssemblyProductAttribute("TreeViewApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TreeViewApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
